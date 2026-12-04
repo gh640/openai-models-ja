@@ -1,6 +1,6 @@
 # OpenAI API モデル一覧（日本語）
 
-**最終更新日: 2026/11/28**
+**最終更新日: 2026/12/04**
 
 [OpenAI 公式 Models ページ](https://developers.openai.com/api/docs/models) をもとに OpenAI が提供するモデルについて日本語でまとめています。料金や仕様は変更される可能性があるため最新情報は必ず公式サイトでご確認ください。
 
@@ -283,11 +283,11 @@ GPT-6 フラッグシップ以外の上位版・小型版・旧世代の汎用�
 
 #### GPT Image 1.5
 
-`gpt-image-1.5` は非推奨です。
+`gpt-image-1.5` とスナップショット `gpt-image-1.5-2025-12-16` は 2026/12/01 に API での提供が終了しました。移行先として GPT Image 2.6 Sunburst または Flare が推奨されています。
 
 #### その他の画像モデル
 
-- `chatgpt-image-latest`, `gpt-image-1-mini`: 非推奨
+- `chatgpt-image-latest`, `gpt-image-1-mini`: 提供終了（2026/12/01）。移行先は GPT Image 2.6 Sunburst または Flare
 - `gpt-image-1`: 提供終了（2026/10/23）
 
 ### 動画
