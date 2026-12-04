@@ -1,6 +1,6 @@
 # OpenAI API モデル一覧（日本語）
 
-**最終更新日: 2026/11/28**
+**最終更新日: 2026/12/04**
 
 [OpenAI 公式 Models ページ](https://developers.openai.com/api/docs/models) をもとに OpenAI が提供するモデルについて日本語でまとめています。料金や仕様は変更される可能性があるため最新情報は必ず公式サイトでご確認ください。
 
@@ -176,6 +176,21 @@ GPT-6 フラッグシップ以外の上位版・小型版・旧世代の汎用�
 
 認可済みの防御目的のサイバーセキュリティ研究・テスト向けモデル群です。利用には別途承認とプロビジョニングが必要です。
 
+#### GPT-6 Cyber
+
+脆弱性の調査や修正の検証に特化したモデルです。利用には、組織での Daybreak Red アクセスと GPT-6 Cyber の利用承認が必要です。
+
+- モデル ID: `gpt-6-cyber`
+- 価格（1M トークンあたり、Standard）: 入力 $20.00 / キャッシュ入力 $2.00 / 出力 $100.00
+- 272K を超える入力トークンのプロンプト: 入力 $40.00 / キャッシュ入力 $4.00 / 出力 $150.00
+- キャッシュ書き込み（1M トークンあたり）: 30 分で $25.00、12 時間で $50.00。入力が 272K トークンを超える場合はそれぞれ $50.00、$100.00
+- コンテキストウィンドウ: 1,050,000
+- 最大出力トークン: 128,000
+- 入力モダリティ: テキスト・画像
+- 出力モダリティ: テキスト
+
+OpenAI は [AWS との提携拡大の発表](https://openai.com/index/openai-aws-reinvent-2026/) で GPT-6.2 Cyber の Amazon Bedrock での近日提供を予告しています。2026/12/04 時点の公式 API モデル一覧では未掲載です。
+
 #### GPT-5.6 Cyber
 
 高度な脆弱性研究、エクスプロイト検証、セキュリティテスト向けに訓練されたモデルです。
@@ -191,6 +206,7 @@ GPT-6 フラッグシップ以外の上位版・小型版・旧世代の汎用�
 高度なサイバーセキュリティモデルへのエイリアスです。認可済みの防御者による脆弱性研究、エクスプロイト検証、セキュリティテスト向けです。
 
 - モデル ID: `gpt-daybreak-red-latest`
+- 提供状況: 公式モデル一覧で非推奨
 - 特徴: ストリーミング、function calling、structured outputs、Responses API の各種ツールに対応
 
 #### Daybreak Blue
@@ -198,6 +214,7 @@ GPT-6 フラッグシップ以外の上位版・小型版・旧世代の汎用�
 防御目的のサイバーセキュリティ用途向けに安全策を調整した、フラッグシップ汎用モデルへのエイリアスです。
 
 - モデル ID: `gpt-daybreak-blue-latest`
+- 提供状況: 公式モデル一覧で非推奨
 - 特徴: ストリーミング、function calling、structured outputs、Responses API の各種ツールに対応
 
 ### Life sciences
@@ -726,6 +743,7 @@ OpenAI の API レートは組織ごとに設定された Usage tier に基づ�
 - OpenAI Models: https://developers.openai.com/api/docs/models
 - GPT-6.2 Astra: https://developers.openai.com/api/docs/models/gpt-6.2-astra
 - GPT-6.2 Sol: https://developers.openai.com/api/docs/models/gpt-6.2-sol
+- GPT-6 Cyber: https://developers.openai.com/api/docs/models/gpt-6-cyber
 - Model guidance: https://developers.openai.com/api/docs/guides/latest-model
 - Realtime prompting guide: https://developers.openai.com/api/docs/guides/realtime-models-prompting
 - Realtime translation: https://developers.openai.com/api/docs/guides/realtime-translation
