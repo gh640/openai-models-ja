@@ -770,3 +770,4 @@ OpenAI の API レートは組織ごとに設定された Usage tier に基づ�
 - API Changelog: https://developers.openai.com/api/docs/changelog
 - Pricing: https://developers.openai.com/api/docs/pricing
 - Deprecations: https://developers.openai.com/api/docs/deprecations
+- [OpenAI API Deprecations](https://developers.openai.com/api/docs/deprecations#upcoming-deprecations)
