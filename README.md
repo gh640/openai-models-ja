@@ -1,6 +1,6 @@
 # OpenAI API モデル一覧（日本語）
 
-**最終更新日: 2026/12/04**
+**最終更新日: 2026/12/12**
 
 [OpenAI 公式 Models ページ](https://developers.openai.com/api/docs/models) をもとに OpenAI が提供するモデルについて日本語でまとめています。料金や仕様は変更される可能性があるため最新情報は必ず公式サイトでご確認ください。
 
@@ -26,6 +26,7 @@
   - [Embedding](#embedding)
   - [ChatGPT](#chatgpt)
 - [その他](#その他)
+  - [2026/12/11 に API 提供を終了したモデル](#20261211-に-api-提供を終了したモデル)
 - [価格](#価格)
 - [利用可能なエンドポイント](#利用可能なエンドポイント)
 - [ツール](#ツール)
@@ -45,23 +46,23 @@ OpenAI API は多様なワークロードに対応する複数のモデル群で
 
 ## フラッグシップモデル
 
-公式 Models ページの Flagship models に掲載されている汎用モデルです。難度の高い作業向けの GPT-6.2 Astra、性能とコストのバランスを取る GPT-6.2 Sol、視覚的推論とコンピュータ操作に強い GPT-6.1 Terra、高効率な GPT-6 Luna が掲載されています。
+公式 Models ページの Flagship models に掲載されている汎用モデルです。難度の高い作業向けの GPT-6.3 Astra 、性能とコストのバランスを取る GPT-6.2 Sol 、視覚的推論とコンピュータ操作に強い GPT-6.1 Terra 、高効率な GPT-6 Luna が掲載されています。
 
-### GPT-6.2 Astra
+### GPT-6.3 Astra
 
-OpenAI の最も高性能なモデル。複雑な推論、コーディング、コンピュータ操作、調査、ドキュメント作成など、難しいエンドツーエンドの作業向けです。
+複雑なコーディング、ビジュアルデザイン、調査向けのフラッグシップモデルです。 2026/12/11 に Responses API と Chat Completions で提供が始まりました。
 
-- モデル ID: `gpt-6.2-astra`
-- Reasoning: `low` / `medium` / `high` / `xhigh` / `max`（推論トークン対応。`none` は非対応）
+- モデル ID: `gpt-6.3-astra`
+- Reasoning: `low` / `medium` / `high` / `xhigh` / `max`
 - 価格（1M トークンあたり）: 入力 $8.00 / キャッシュ入力 $0.40 / キャッシュ書き込み（30 分） $10.00 / 出力 $40.00
-- 272K を超える入力トークンのプロンプト: 入力・キャッシュ料金は 2 倍、出力料金は 1.5 倍
+- 入力が 272K トークンを超える場合、リクエスト全体の入力・キャッシュ料金は短コンテキスト時の 2 倍、出力料金は 1.5 倍になります。
 - コンテキストウィンドウ: 1,050,000
 - 最大入力トークン: 922,000
 - 最大出力トークン: 128,000
 - ナレッジカットオフ: 2026/05/18
-- 入力モダリティ: テキスト・画像
+- 入力モダリティ: テキスト・画像。 Responses API では音声入力にも対応
 - 出力モダリティ: テキスト
-- 特徴: ストリーミング、function calling、structured outputs に対応。Responses API では web search、file search、image generation、Code Interpreter、computer use、MCP などのツールを利用できます。
+- 特徴: Responses API では、動画のフレームや音声を確認する `video_read` ツールと、 1 ターンにつき最大 24 時間の推論時間を設定できる Persistent reasoning （ベータ）を利用できます。
 
 ### GPT-6.2 Sol
 
@@ -111,7 +112,23 @@ OpenAI の最も高性能なモデル。複雑な推論、コーディング、�
 
 ## その他の汎用モデル
 
-GPT-6 フラッグシップ以外の上位版・小型版・旧世代の汎用モデルです。GPT-5.6 シリーズの詳細と、その他のモデル ID・提供状況を掲載しています。
+フラッグシップ以外の汎用モデルです。 GPT-6.2 Astra と GPT-5.6 シリーズの仕様、その他のモデル ID と提供状況を掲載しています。
+
+### GPT-6.2 Astra
+
+複雑な推論、コーディング、コンピュータ操作、調査、ドキュメント作成など、難度の高い作業向けのモデルです。
+
+- モデル ID: `gpt-6.2-astra`
+- Reasoning: `low` / `medium` / `high` / `xhigh` / `max` （推論トークン対応。 `none` は非対応）
+- 価格（ 1M トークンあたり）: 入力 $8.00 / キャッシュ入力 $0.40 / キャッシュ書き込み（ 30 分） $10.00 / 出力 $40.00
+- 272K を超える入力トークンのプロンプト: 入力・キャッシュ料金は 2 倍、出力料金は 1.5 倍
+- コンテキストウィンドウ: 1,050,000
+- 最大入力トークン: 922,000
+- 最大出力トークン: 128,000
+- ナレッジカットオフ: 2026/05/18
+- 入力モダリティ: テキスト・画像
+- 出力モダリティ: テキスト
+- 特徴: ストリーミング、 function calling 、 structured outputs に対応。 Responses API では web search 、 file search 、 image generation 、 Code Interpreter 、 computer use 、 MCP などのツールを利用できます。
 
 ### GPT-5.6 Sol
 
@@ -165,7 +182,7 @@ GPT-6 フラッグシップ以外の上位版・小型版・旧世代の汎用�
 | `gpt-6-astra`, `gpt-6.1-sol`, `gpt-6-sol` | 提供中（GPT-6.2 より前のモデル） |
 | `gpt-5.5`, `gpt-5.5-pro` | 提供中 |
 | `gpt-5.4`, `gpt-5.4-pro`, `gpt-5.4-mini`, `gpt-5.4-nano` | 提供中 |
-| `gpt-5.2`, `gpt-5.2-pro`, `gpt-5.1`, `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro` | 提供中 |
+| `gpt-5.2`, `gpt-5.2-pro`, `gpt-5.1` | 提供中 |
 | `gpt-4.1`, `gpt-4.1-mini`, `gpt-4o`, `gpt-4o-mini` | 提供中 |
 
 ## 特化モデル
@@ -217,8 +234,9 @@ GPT-6 フラッグシップ以外の上位版・小型版・旧世代の汎用�
 
 臨床上の質問や医学的根拠の整理に向けて調整されたモデル設定です。 Responses API (`v1/responses`) で利用でき、Web 検索を有効にすると専用の医療情報インデックスを検索します。
 
-- モデル ID: `gpt-6.2-astra-healthcare`、`gpt-6.2-sol-healthcare`、`gpt-6-astra-healthcare`、`gpt-6.1-sol-healthcare`
-- 利用条件: API 組織で利用でき、ChatGPT for Healthcare や ChatGPT Enterprise のワークスペースは不要です。
+- 2026/12/11 追加: `gpt-6.3-astra-healthcare` 、 `gpt-6.1-terra-healthcare` 、 `gpt-6-luna-healthcare`
+- 既存のモデル ID: `gpt-6.2-astra-healthcare` 、 `gpt-6.2-sol-healthcare` 、 `gpt-6-astra-healthcare` 、 `gpt-6.1-sol-healthcare`
+- 利用条件: API 組織での利用可否はモデルによって異なります。 ChatGPT for Healthcare や ChatGPT Enterprise のワークスペースは不要です。
 - 注意: 医療専門家の判断に代わるものではありません。保護対象保健情報 (PHI) を処理するには、OpenAI との適用対象の Business Associate Agreement (BAA) に加え、アカウントとツールの設定要件を満たす必要があります。
 
 ### 画像
@@ -544,7 +562,7 @@ ChatGPT で使われる Instant モデルのエイリアスです。基盤モデ
 
 | モデル ID | 状態 |
 | --- | --- |
-| `o3-pro`, `o3`, `gpt-4.1-mini`, `omni-moderation-latest` | 提供中 |
+| `gpt-4.1-mini`, `omni-moderation-latest` | 提供中 |
 | `gpt-4.1-nano`, `o4-mini`, `o1-pro`, `computer-use-preview`, `gpt-4o-mini-search-preview`, `gpt-4o-search-preview`, `o3-mini`, `o1`, `o1-mini`, `o1-preview`, `gpt-4.5-preview`, `gpt-3.5-turbo`, `gpt-4`, `gpt-4-turbo`, `text-moderation-latest`, `text-moderation-stable` | 非推奨 |
 | `babbage-002`, `davinci-002` | 非推奨（2026/09/28 提供終了） |
 
@@ -555,6 +573,19 @@ ChatGPT で使われる Instant モデルのエイリアスです。基盤モデ
 - `text-embedding-3-large`
 - `text-embedding-3-small`
 - `text-embedding-ada-002`
+
+### 2026/12/11 に API 提供を終了したモデル
+
+OpenAI は以下のモデルの API 提供終了日を 2026/12/11 と案内しています。 2026/12/12 に取得したモデル一覧でも、対象の 12 ID は掲載されていませんでした。 [OpenAI API Deprecations](https://developers.openai.com/api/docs/deprecations#upcoming-deprecations)
+
+| モデル ID | OpenAI 推奨の移行先 |
+| --- | --- |
+| `gpt-5`, `gpt-5-2025-08-07` | `gpt-6.2-sol` |
+| `gpt-5-mini`, `gpt-5-mini-2025-08-07` | `gpt-6.1-terra` |
+| `gpt-5-nano`, `gpt-5-nano-2025-08-07` | `gpt-6-luna` |
+| `gpt-5-pro`, `gpt-5-pro-2025-10-06` | Responses API の `gpt-6.2-sol` （ `reasoning.mode: pro` ） |
+| `o3`, `o3-2025-04-16` | `gpt-6.2-sol` |
+| `o3-pro`, `o3-pro-2025-06-10` | Responses API の `gpt-6.2-sol` （ `reasoning.mode: pro` ） |
 
 ## 価格
 
@@ -567,7 +598,7 @@ ChatGPT で使われる Instant モデルのエイリアスです。基盤モデ
 
 | モデル | 短コンテキスト入力 | 短コンテキストキャッシュ入力 | 短コンテキスト出力 | 長コンテキスト入力 | 長コンテキストキャッシュ入力 | 長コンテキスト出力 |
 | --- | --- | --- | --- | --- | --- | --- |
-| GPT-6.2 Astra (`gpt-6.2-astra`) | $8.00 | $0.40 | $40.00 | $16.00 | $0.80 | $60.00 |
+| GPT-6.3 Astra (`gpt-6.3-astra`) | $8.00 | $0.40 | $40.00 | $16.00 | $0.80 | $60.00 |
 | GPT-6.2 Sol (`gpt-6.2-sol`) | $2.00 | $0.10 | $10.00 | $4.00 | $0.20 | $15.00 |
 | GPT-6.1 Terra (`gpt-6.1-terra`) | $1.00 | $0.05 | $5.00 | $2.00 | $0.10 | $7.50 |
 | GPT-6 Luna (`gpt-6-luna`) | $0.10 | $0.01 | $0.50 | $0.20 | $0.02 | $0.75 |
@@ -576,6 +607,7 @@ ChatGPT で使われる Instant モデルのエイリアスです。基盤モデ
 
 | モデル | 短コンテキスト入力 | 短コンテキストキャッシュ入力 | 短コンテキスト出力 | 長コンテキスト入力 | 長コンテキストキャッシュ入力 | 長コンテキスト出力 |
 | --- | --- | --- | --- | --- | --- | --- |
+| GPT-6.2 Astra (`gpt-6.2-astra`) | $8.00 | $0.40 | $40.00 | $16.00 | $0.80 | $60.00 |
 | GPT-6 Astra (`gpt-6-astra`) | $10.00 | $1.00 | $50.00 | $20.00 | $2.00 | $75.00 |
 | GPT-6.1 Sol (`gpt-6.1-sol`) | $2.00 | $0.10 | $10.00 | $4.00 | $0.20 | $15.00 |
 | GPT-5.6 Sol (`gpt-5.6`) | $4.00 | $0.40 | $20.00 | $8.00 | $0.80 | $30.00 |
@@ -588,7 +620,7 @@ ChatGPT で使われる Instant モデルのエイリアスです。基盤モデ
 | GPT-5.4 nano | $0.20 | $0.02 | $1.25 | - | - | - |
 | GPT-5.4 pro | $30.00 | - | $180.00 | $60.00 | - | $270.00 |
 
-長コンテキスト料金は、入力トークンが 272K を超えるプロンプト全体に適用される倍率（入力・キャッシュ 2 倍、出力 1.5 倍）を反映しています。キャッシュ書き込みは通常の入力料金の 1.25 倍です。
+長コンテキスト料金は、入力トークンが 272K を超えるリクエスト全体に適用されます。キャッシュ書き込みに対応するモデルでは、 30 分の保持に入力料金の 1.25 倍、 12 時間の保持に 2.5 倍がかかります。
 
 GPT-5.6 Sol の価格はプロモーション価格で、少なくとも 2026/11/21 までは適用されます。
 
@@ -658,14 +690,17 @@ Sora 2 系モデルは 2026/09/24 に提供終了したため、価格を掲載�
 
 | カテゴリ | モデル | 入力 | キャッシュ入力 | 出力 |
 | --- | --- | --- | --- | --- |
+| 医療 | gpt-6.3-astra-healthcare | $8.00 | $0.40 | $40.00 |
 | 医療 | gpt-6.2-astra-healthcare | $8.00 | $0.40 | $40.00 |
 | 医療 | gpt-6.2-sol-healthcare | $2.00 | $0.10 | $10.00 |
 | 医療 | gpt-6-astra-healthcare | $10.00 | $1.00 | $50.00 |
 | 医療 | gpt-6.1-sol-healthcare | $2.00 | $0.10 | $10.00 |
+| 医療 | gpt-6.1-terra-healthcare | $1.00 | $0.05 | $5.00 |
+| 医療 | gpt-6-luna-healthcare | $0.10 | $0.01 | $0.50 |
 | ChatGPT | chat-latest | $5.00 | $0.50 | $30.00 |
 | Codex | gpt-5.3-codex | $1.75 | $0.175 | $14.00 |
 
-- 医療向け 4 モデルは、短コンテキストでの Standard のプロモーション料金（100 万トークンあたり）です。公式 Pricing では少なくとも 2026/12/31 まで適用されると案内されています。
+- 医療向けモデルの料金は、短コンテキストでの Standard のプロモーション料金（ 100 万トークンあたり）です。公式 Pricing では少なくとも 2026/12/31 まで適用されると案内されています。
 - `gpt-5.5` は 272K を超える入力トークンのプロンプトで、セッション全体に入力 2x / 出力 1.5x の長コンテキスト価格が適用されます。
 - `gpt-5.4` と `gpt-5.4-pro` には長コンテキスト価格があります。
 - Regional processing（ data residency ）エンドポイントでは、`gpt-5.5` / `gpt-5.5-pro` / `gpt-5.4` / `gpt-5.4-mini` / `gpt-5.4-nano` / `gpt-5.4-pro` に 10% の割増料金が適用されます。
@@ -724,6 +759,7 @@ OpenAI の API レートは組織ごとに設定された Usage tier に基づ�
 ## 参考
 
 - OpenAI Models: https://developers.openai.com/api/docs/models
+- GPT-6.3 Astra: https://developers.openai.com/api/docs/models/gpt-6.3-astra
 - GPT-6.2 Astra: https://developers.openai.com/api/docs/models/gpt-6.2-astra
 - GPT-6.2 Sol: https://developers.openai.com/api/docs/models/gpt-6.2-sol
 - Model guidance: https://developers.openai.com/api/docs/guides/latest-model
@@ -734,3 +770,4 @@ OpenAI の API レートは組織ごとに設定された Usage tier に基づ�
 - API Changelog: https://developers.openai.com/api/docs/changelog
 - Pricing: https://developers.openai.com/api/docs/pricing
 - Deprecations: https://developers.openai.com/api/docs/deprecations
+- [OpenAI API Deprecations](https://developers.openai.com/api/docs/deprecations#upcoming-deprecations)
